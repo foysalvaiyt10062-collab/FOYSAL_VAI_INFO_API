@@ -192,8 +192,8 @@ def handle_info():
 
     try:
         # আপনার বট অ্যাকাউন্টের UID এবং পাসওয়ার্ড এখানে বসানো হলো
-        bot_uid = "8001120768"
-        bot_pwd = "40c74921aaedcba4fac1"
+        bot_uid = "8525703597"
+        bot_pwd = "68EF50FBD6BB818ADB9AFDF518D3EFD62C163F111059A30B7905C7B4B2F78D5F"
 
         acc = oauth(bot_uid, bot_pwd)
         if not acc: return jsonify({"error": "Bot OAuth Failed. বট পাসওয়ার্ড চেক করুন।"}), 500
