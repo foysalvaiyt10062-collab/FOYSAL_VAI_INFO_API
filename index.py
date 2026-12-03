@@ -196,7 +196,7 @@ def handle_info():
         bot_pwd = "40c74921aaedcba4fac1"
 
         acc = oauth(bot_uid, bot_pwd)
-        if not acc: return jsonify({"error": "Bot OAuth Failed"}), 500
+        if not acc: return jsonify({"error": "Bot OAuth Failed. বট পাসওয়ার্ড চেক করুন।"}), 500
 
         ml = major_login(build_login_payload(acc["access_token"], acc["open_id"]))
         if not ml: return jsonify({"error": "MajorLogin Failed"}), 500
@@ -244,55 +244,6 @@ def handle_info():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=3000) = v[0]
-            return v
-        def gs(n):
-            v = gv(n)
-            return v.decode() if isinstance(v, bytes) else v
-
-        func_addr = gs(14)
-        if not func_addr: return jsonify({"error": "No func_addr found"}), 500
-        ip_online, port_online = func_addr.split(":")
-
-        if not account_id: account_id = gv(1) or gv(5) or 0
-        auth_online = BuildAuthToken(account_id, jwt, ts, key, iv, mode="online")
-
-        s = socket.create_connection((ip_online, int(port_online)), timeout=15)
-        s.settimeout(5.0)
-        _TuneSock(s)
-        s.sendall(bytes.fromhex(auth_online))
-        time.sleep(0.5)
-
-        s.sendall(CreateSquad(1, key, iv))
-        time.sleep(0.5)
-
-        sent_count = 0
-        max_count = int(count)
-        
-        # এখানে while True এর বদলে নির্দিষ্ট সংখ্যক লুপ দেওয়া হয়েছে
-        for i in range(1, max_count + 1):
-            try:
-                invite = SendSquadInvite(i, target, key, iv)
-                s.sendall(invite)
-                sent_count += 1
-            except socket.timeout:
-                pass
-            except (ConnectionResetError, BrokenPipeError, OSError):
-                break
-            time.sleep(0.1)
-
-        s.close()
-        
-        return jsonify({
-            "status": "success",
-            "message": f"সফলভাবে {sent_count} টি ইনভাইট পাঠানো হয়েছে",
-            "target": target,
-            "uid": uid
-        })
-
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
+# Vercel-এর জন্য এটি খুব গুরুত্বপূর্ণ
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=3000)
